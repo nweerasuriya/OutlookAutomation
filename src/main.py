@@ -89,10 +89,14 @@ from email_sender import get_access_token, send_email_via_graph
 from template_engine import TemplateEngine
 from csv_manager import CSVManager, RESCHEDULE_DAYS, COL_EMAIL, COL_FIRST, COL_COMPANY, COL_CITY
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s  %(levelname)-8s  [%(list_id)s]  %(message)s",
+handler = logging.StreamHandler()
+handler.setFormatter(
+    logging.Formatter(
+        "%(asctime)s  %(levelname)-8s  [%(list_id)s]  %(message)s",
+        defaults={"list_id": "system"},
+    )
 )
+logging.basicConfig(level=logging.INFO, handlers=[handler])
 log = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).parent.parent
